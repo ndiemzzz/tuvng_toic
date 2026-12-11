@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Học từ vựng TOEIC</title>
+<meta name="claude:search" content="Trang học từ vựng TOEIC cho người Việt, chia theo chủ đề công sở. Người học lật thẻ, làm trắc nghiệm kiểu phiếu tô đáp án, tra danh sách từ, nghe phát âm và theo dõi số từ đã thuộc.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;--bg:#f3f7f6;--card:#fff;--ink:#17264a;--soft:#56627d;--pink:#c52f6b;--line:#e7b7ca;--ok:#127a56}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#111a2e;--card:#1a2540;--ink:#eef1fa;--soft:#a9b4cf;--pink:#ff7aab;--line:#56415e;--ok:#5fd3a6}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#111a2e;--card:#1a2540;--ink:#eef1fa;--soft:#a9b4cf;--pink:#ff7aab;--line:#56415e;--ok:#5fd3a6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:24px 16px 48px}
+h1{font-size:2rem;font-weight:800;margin:0;line-height:1.2}
+p{margin:6px 0}.soft{color:var(--soft)}
+button,select,input{font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:10px 14px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+select,input{width:100%}
+nav{display:flex;gap:6px;margin:14px 0}
+nav button{flex:1;font-weight:600}
+nav button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:var(--ok)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:20px}
+.flash{display:block;width:100%;min-height:260px;text-align:center}
+.word{display:block;font-size:2rem;font-weight:800;overflow-wrap:anywhere}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.row>*{flex:1}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin-top:8px}
+.opt b{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--pink);color:var(--pink);display:grid;place-items:center;font-size:.85rem}
+.opt.right b{background:var(--ok);border-color:var(--ok);color:var(--card)}
+.opt.wrong b{background:var(--pink);color:var(--card)}
+.opt.right{border-color:var(--ok)}
+.item{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.item button{align-self:center;flex:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Học từ vựng TOEIC</h1>
+<p class="soft" id="stat"></p>
+<div class="bar"><i id="bar"></i></div>
+<nav>
+<button data-m="flash">Thẻ từ</button>
+<button data-m="quiz">Trắc nghiệm</button>
+<button data-m="list">Danh sách</button>
+</nav>
+<select id="topic" aria-label="Chủ đề"></select>
+<div id="view" style="margin-top:14px"></div>
+</main>
+<script>
+const DATA={
+"Văn phòng":`agenda|n|chương trình họp
+deadline|n|hạn chót
+colleague|n|đồng nghiệp
+supervisor|n|người giám sát
+submit|v|nộp
+postpone|v|hoãn lại
+attend|v|tham dự
+equipment|n|thiết bị
+memo|n|thông báo nội bộ
+efficient|adj|hiệu quả`,
+"Tuyển dụng":`applicant|n|người nộp đơn
+résumé|n|sơ yếu lý lịch
+candidate|n|ứng viên
+hire|v|tuyển dụng
+qualification|n|bằng cấp, năng lực
+promotion|n|sự thăng chức
+benefit|n|phúc lợi
+resign|v|từ chức
+probation|n|thời gian thử việc
+vacancy|n|vị trí trống`,
+"Tài chính":`budget|n|ngân sách
+invoice|n|hóa đơn
+revenue|n|doanh thu
+expense|n|chi phí
+profit|n|lợi nhuận
+reimburse|v|hoàn trả chi phí
+audit|n|kiểm toán
+loan|n|khoản vay
+withdraw|v|rút (tiền)
+quarterly|adj|hằng quý`,
+"Mua bán":`purchase|v|mua
+refund|n|tiền hoàn lại
+warranty|n|bảo hành
+discount|n|giảm giá
+shipment|n|lô hàng
+inventory|n|hàng tồn kho
+supplier|n|nhà cung cấp
+negotiate|v|đàm phán
+receipt|n|biên lai
+available|adj|có sẵn`,
+"Du lịch":`itinerary|n|lịch trình
+reservation|n|sự đặt chỗ
+departure|n|sự khởi hành
+boarding pass|n|thẻ lên máy bay
+accommodation|n|chỗ ở
+delay|n|sự chậm trễ
+baggage|n|hành lý
+confirm|v|xác nhận
+destination|n|điểm đến
+fare|n|giá vé`,
+"Marketing":`advertise|v|quảng cáo
+campaign|n|chiến dịch
+survey|n|khảo sát
+consumer|n|người tiêu dùng
+launch|v|ra mắt
+brand|n|thương hiệu
+competitor|n|đối thủ cạnh tranh
+demand|n|nhu cầu
+attract|v|thu hút
+feedback|n|phản hồi`};
+const MORE=`Văn phòng:office supplies (đồ dùng văn phòng), stationery (văn phòng phẩm), photocopier (máy photo), printer (máy in), cabinet (tủ hồ sơ), document (tài liệu), file (hồ sơ), folder (bìa hồ sơ), desk (bàn làm việc), deadline (hạn chót), schedule (lịch trình), memo (bản ghi nhớ), colleague / coworker (đồng nghiệp), supervisor (người giám sát), assistant (trợ lý), department (phòng ban), extension (số máy lẻ)
+Tuyển dụng & Nhân sự:recruit (tuyển dụng), applicant / candidate (ứng viên), apply for (nộp đơn), position (vị trí), résumé (sơ yếu lý lịch), qualification (bằng cấp, năng lực), experience (kinh nghiệm), interview (phỏng vấn), hire (thuê), employee (nhân viên), employer (chủ), salary / wage (lương), promote / promotion (thăng chức), retire (nghỉ hưu), resign (từ chức), training (đào tạo), benefit (phúc lợi), full-time / part-time (toàn thời gian / bán thời gian)
+Họp & Hội nghị:meeting (cuộc họp), conference (hội nghị), agenda (chương trình họp), attend (tham dự), participant (người tham gia), presentation (bài thuyết trình), speaker (diễn giả), postpone (hoãn), cancel (hủy), reschedule (dời lịch), session (phiên), workshop (hội thảo), register / registration (đăng ký), venue (địa điểm), discuss (thảo luận), proposal (đề xuất)
+Kinh doanh & Marketing:company / firm (công ty), client / customer (khách hàng), product (sản phẩm), service (dịch vụ), sales (doanh số), revenue (doanh thu), profit (lợi nhuận), market (thị trường), advertise / advertisement (quảng cáo), launch (ra mắt), competitor (đối thủ), survey (khảo sát), strategy (chiến lược), promote (quảng bá), brand (thương hiệu), merger (sáp nhập), contract (hợp đồng), negotiate (đàm phán)
+Mua sắm:purchase (mua), discount (giảm giá), on sale (đang giảm giá), price (giá), receipt (hóa đơn), refund (hoàn tiền), exchange (đổi hàng), cashier (thu ngân), customer service (dịch vụ khách hàng), warranty (bảo hành), item (món hàng), in stock / out of stock (còn hàng / hết hàng), coupon (phiếu giảm giá), checkout (quầy thanh toán)
+Đặt hàng & Giao hàng:order (đơn hàng), place an order (đặt hàng), deliver / delivery (giao hàng), shipment (lô hàng), package (bưu kiện), invoice (hóa đơn thanh toán), supplier (nhà cung cấp), warehouse (kho), inventory (hàng tồn kho), track (theo dõi), delay (chậm trễ), damaged (hư hỏng), express (chuyển phát nhanh), estimate (ước tính)
+Tài chính & Ngân hàng:account (tài khoản), deposit (gửi tiền), withdraw (rút tiền), balance (số dư), loan (khoản vay), interest (lãi suất), budget (ngân sách), expense (chi phí), cost (giá thành), payment (thanh toán), bill (hóa đơn), tax (thuế), invest (đầu tư), fund (quỹ), reimburse (hoàn trả chi phí), transaction (giao dịch)
+Du lịch & Công tác:flight (chuyến bay), airport (sân bay), boarding pass (thẻ lên máy bay), departure / arrival (khởi hành / đến), luggage / baggage (hành lý), passenger (hành khách), gate (cổng), destination (điểm đến), itinerary (lịch trình chuyến đi), reservation / book (đặt chỗ), round-trip (khứ hồi), delay (trễ), board (lên máy bay/tàu), passport (hộ chiếu)
+Khách sạn & Nhà hàng:check in / check out (nhận / trả phòng), front desk / reception (lễ tân), accommodation (chỗ ở), vacancy (phòng trống), room service (dịch vụ phòng), menu (thực đơn), order (gọi món), waiter / server (phục vụ), chef (đầu bếp), dish (món ăn), bill / check (hóa đơn), tip (tiền boa), catering (dịch vụ ăn uống), banquet (tiệc)
+Giao thông:traffic (giao thông), commute (đi lại hằng ngày), public transportation (phương tiện công cộng), bus stop (trạm xe buýt), platform (sân ga), fare (giá vé), parking lot (bãi đỗ xe), vehicle (xe cộ), construction (công trình), detour (đường vòng), intersection (ngã tư), road work (sửa đường)
+Sức khỏe:doctor / physician (bác sĩ), clinic (phòng khám), appointment (cuộc hẹn), patient (bệnh nhân), prescription (đơn thuốc), pharmacy (nhà thuốc), medicine (thuốc), insurance (bảo hiểm), symptom (triệu chứng), check-up (khám sức khỏe), recover (hồi phục), treatment (điều trị)
+Nhà ở & Bất động sản:rent (thuê), tenant (người thuê), landlord (chủ nhà), lease (hợp đồng thuê), apartment (căn hộ), property (bất động sản), real estate (bất động sản), utilities (điện nước), repair (sửa chữa), maintenance (bảo trì), renovate (cải tạo), move (chuyển nhà), furniture (nội thất)
+Sản xuất & Công nghệ:factory / plant (nhà máy), manufacture (sản xuất), equipment (thiết bị), machine (máy móc), assemble (lắp ráp), quality control (kiểm tra chất lượng), produce / production (sản xuất), install (cài đặt), software (phần mềm), update (cập nhật), technician (kỹ thuật viên), malfunction (trục trặc), operate (vận hành), device (thiết bị)
+Giải trí & Sự kiện:exhibition (triển lãm), museum (bảo tàng), concert (buổi hòa nhạc), performance (buổi biểu diễn), ticket (vé), admission (vé vào cửa), audience (khán giả), festival (lễ hội), award (giải thưởng), ceremony (buổi lễ), celebrate (ăn mừng), volunteer (tình nguyện viên)
+Thư từ & Liên lạc:email (thư điện tử), letter (thư), attach / attachment (đính kèm), reply / respond (trả lời), inform (thông báo), notify (báo cho biết), confirm (xác nhận), inquire / inquiry (hỏi thông tin), request (yêu cầu), regarding (liên quan đến), enclose (gửi kèm), sincerely (trân trọng), contact (liên hệ)`;
+const NEW=MORE.split("\n").flatMap(l=>{const[t,s]=l.split(":");return[...s.matchAll(/([^,(]+)\(([^)]*)\)/g)].map(m=>({t,w:m[1].trim(),p:"",v:m[2]}))});
+const MAP={"Tuyển dụng":"Tuyển dụng & Nhân sự","Tài chính":"Tài chính & Ngân hàng","Mua bán":"Mua sắm","Du lịch":"Du lịch & Công tác","Marketing":"Kinh doanh & Marketing"};
+const have=new Set(NEW.flatMap(x=>x.w.split(" / ")));
+const OLD=Object.entries(DATA).flatMap(([t,s])=>s.split("\n").map(l=>{const[w,p,v]=l.split("|");return{t:MAP[t]||t,w,p:`(${p})`,v}})).filter(x=>!have.has(x.w));
+const ALL=[...NEW,...OLD];
+const TOPICS=[...new Set(NEW.map(x=>x.t))];
+const KEY="toeic-known";
+let known=new Set();try{known=new Set(JSON.parse(localStorage.getItem(KEY))||[])}catch(e){}
+let mode="flash",i=0,flipped=false,order=[],score=0,done=0;
+const $=s=>document.querySelector(s),view=$("#view"),sel=$("#topic");
+sel.innerHTML=["Tất cả chủ đề",...TOPICS].map(t=>`<option>${t}</option>`).join("");
+const shuffle=a=>{a=[...a];for(let j=a.length-1;j>0;j--){const k=Math.random()*(j+1)|0;[a[j],a[k]]=[a[k],a[j]]}return a};
+const pool=()=>sel.selectedIndex?ALL.filter(x=>x.t===sel.value):ALL;
+function say(w){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w);u.text=w.replaceAll(" / ",", ");u.lang="en-US";u.rate=.9;speechSynthesis.speak(u)}
+function mark(x,yes){yes?known.add(x.w):known.delete(x.w);try{localStorage.setItem(KEY,JSON.stringify([...known]))}catch(e){}stat()}
+function stat(){const n=ALL.filter(x=>known.has(x.w)).length;$("#stat").textContent=`Bạn đã thuộc ${n}/${ALL.length} từ`;$("#bar").style.width=n/ALL.length*100+"%"}
+function start(){order=shuffle(pool());order.sort((a,b)=>known.has(a.w)-known.has(b.w));if(mode==="quiz")order=order.slice(0,20);i=score=done=0;flipped=false;render()}
+function btn(label,fn,parent){const b=document.createElement("button");b.innerHTML=label;b.onclick=fn;parent.append(b);return b}
+function row(){const d=document.createElement("div");d.className="row";view.append(d);return d}
+function next(step){i=(i+step+order.length)%order.length;flipped=false;render()}
+function render(){
+document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===mode));
+view.innerHTML="";
+if(mode==="list")return list();
+if(mode==="quiz"&&i>=order.length){view.innerHTML=`<div class="card"><span class="word">Đúng ${score}/${done} câu</span><p class="soft">Lượt sau sẽ ưu tiên các từ bạn chưa thuộc.</p></div>`;btn("Làm lại",start,row());return}
+const x=order[i];
+if(mode==="flash"){
+const c=btn(flipped?`<span class="word">${x.v}</span><span class="soft">${x.w} ${x.p}</span>`:`<span class="word">${x.w}</span><span class="soft">${x.p} Chạm để xem nghĩa</span>`,()=>{flipped=!flipped;render()},view);
+c.className="card flash";
+const a=row();btn("Nghe phát âm",()=>say(x.w),a);
+const b=row();btn("Chưa thuộc",()=>{mark(x,false);next(1)},b);btn("Đã thuộc",()=>{mark(x,true);next(1)},b);
+const n=row();btn("Từ trước",()=>next(-1),n);btn("Từ sau",()=>next(1),n);
+view.insertAdjacentHTML("beforeend",`<p class="soft">Thẻ ${i+1}/${order.length}${known.has(x.w)?", đã thuộc":""}</p>`);
+}else{
+view.innerHTML=`<div class="card"><p class="soft">Câu ${i+1}/${order.length}. Chọn nghĩa đúng</p><span class="word">${x.w}</span></div>`;
+const opts=shuffle([x,...shuffle(ALL.filter(y=>y.v!==x.v&&y.w!==x.w)).slice(0,3)]);
+let answered=false;
+const btns=opts.map((o,k)=>{const b=btn(`<b>${"ABCD"[k]}</b><span>${o.v}</span>`,()=>{
+if(answered)return;answered=true;done++;
+const ok=o===x;if(ok)score++;mark(x,ok);
+btns[opts.indexOf(x)].classList.add("right");if(!ok)b.classList.add("wrong");
+view.insertAdjacentHTML("beforeend",`<p role="status">${ok?"Chính xác!":`Chưa đúng. “${x.w}” nghĩa là “${x.v}”.`}</p>`);
+btn("Câu tiếp theo",()=>{i++;render()},row()).focus();
+},view);b.className="opt";return b});
+}}
+function list(){
+view.innerHTML=`<input id="q" placeholder="Tìm từ tiếng Anh hoặc nghĩa" aria-label="Tìm từ"><div id="items"></div>`;
+const box=$("#items");
+const draw=q=>{box.innerHTML="";const found=pool().filter(x=>(x.w+" "+x.v).toLowerCase().includes(q.toLowerCase()));
+found.forEach(x=>{const d=document.createElement("div");d.className="item";d.innerHTML=`<div><strong>${x.w}</strong> <span class="soft">${x.p}</span><br>${x.v}${known.has(x.w)?' <span style="color:var(--ok)">✓ đã thuộc</span>':""}</div>`;btn("Nghe",()=>say(x.w),d);box.append(d)});
+if(!found.length)box.innerHTML='<p>Không có từ phù hợp. Hãy thử từ khác hoặc chọn “Tất cả chủ đề”.</p>'};
+$("#q").oninput=e=>draw(e.target.value);draw("")}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{mode=b.dataset.m;start()});
+sel.onchange=start;
+stat();start();
+</script>
+</body>
+</html>
